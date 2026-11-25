@@ -1,0 +1,29 @@
+@page
+@model AircraftModel
+@{
+    ViewData["Title"] = "Fleet";
+}
+
+<h1>Fleet</h1>
+<p>Every aircraft in the Kitty Hawk Air Tours fleet.</p>
+
+<table data-testid="aircraft-table">
+    <caption class="sr-only">Fleet aircraft</caption>
+    <thead>
+        <tr>
+            <th scope="col">Tail number</th>
+            <th scope="col">Model</th>
+            <th scope="col">Seat capacity</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var aircraft in Model.Aircraft)
+        {
+            <tr data-testid="aircraft-row">
+                <td>@aircraft.TailNumber</td>
+                <td>@aircraft.Model</td>
+                <td>@aircraft.SeatCapacity</td>
+            </tr>
+        }
+    </tbody>
+</table>

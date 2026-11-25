@@ -1,0 +1,42 @@
+@page
+@model AssignModel
+@{
+    ViewData["Title"] = "Assign";
+}
+
+<h1>Assign an Aircraft</h1>
+<p>Choose an aircraft and a scheduled flight, then submit to create the assignment.</p>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="status @(Model.IsSuccess ? "status-success" : "status-error")"
+         role="status" aria-live="polite" data-testid="status-message">
+        @Model.StatusMessage
+    </div>
+}
+
+<form method="post">
+    <div class="form-field">
+        <label for="aircraft-select">Aircraft</label>
+        <select id="aircraft-select" name="AircraftId" asp-for="AircraftId" data-testid="aircraft-select">
+            <option value="">-- Select an aircraft --</option>
+            @foreach (var aircraft in Model.Aircraft)
+            {
+                <option value="@aircraft.Id">@aircraft.TailNumber — @aircraft.Model</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-field">
+        <label for="flight-select">Flight</label>
+        <select id="flight-select" name="ScheduledFlightId" asp-for="ScheduledFlightId" data-testid="flight-select">
+            <option value="">-- Select a flight --</option>
+            @foreach (var flight in Model.Flights)
+            {
+                <option value="@flight.Id">@flight.FlightNumber (@flight.Origin → @flight.Destination)</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" data-testid="assign-submit">Assign aircraft</button>
+</form>

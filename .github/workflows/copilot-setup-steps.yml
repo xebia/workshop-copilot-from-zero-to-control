@@ -1,0 +1,34 @@
+name: Copilot Setup Steps
+
+# Runs when this file changes, and on demand from the Actions tab, so you can check that the setup works.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # Copilot only uses a job with exactly this name.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore and build
+        run: dotnet build
+
+      - name: Install the Playwright browser
+        run: pwsh tests/FlightDispatch.PlaywrightTests/bin/Debug/*/playwright.ps1 install --with-deps chromium

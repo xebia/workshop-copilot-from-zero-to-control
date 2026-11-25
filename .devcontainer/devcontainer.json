@@ -1,0 +1,66 @@
+// For format details, see https://aka.ms/devcontainer.json.
+{
+	"name": "Copilot from Zero to Control: Kitty Hawk Air Tours",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"args": {
+			// .NET 10 images use Ubuntu 24.04 (noble).
+			"VARIANT": "10.0-noble"
+		}
+	},
+
+	// Runs in the background after VS Code connects, so it never blocks the editor:
+	//   1. Build the solution (restores NuGet packages).
+	//   2. Install Chromium for the .NET Playwright tests.
+	// The `*` matches the target framework folder so a framework bump can't break setup.
+	"postCreateCommand": "dotnet build && pwsh tests/FlightDispatch.PlaywrightTests/bin/Debug/*/playwright.ps1 install --with-deps chromium",
+	"waitFor": "onCreateCommand",
+
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"files.autoSave": "afterDelay",
+				"files.autoSaveDelay": 1000,
+				"dotnet.defaultSolution": "FlightDispatch.sln",
+				// Start with an empty editor instead of a README preview on a cold container.
+				"workbench.startupEditor": "none"
+			},
+			"extensions": [
+				"ms-dotnettools.csharp",
+				"ms-dotnettools.csdevkit",
+				"github.copilot",
+				"github.copilot-chat",
+				"ms-vscode.powershell"
+			]
+		},
+		"codespaces": {
+			"openFiles": []
+		}
+	},
+
+	// 2-core is the Codespaces default and allowed by every org policy. Pick 4-core if you can.
+	"hostRequirements": {
+		"cpus": 2
+	},
+
+	// The .NET base image sets ASPNETCORE_HTTP_PORTS=8080. The app's launch profile binds port 5080,
+	// so clear the image default to avoid a "binding to URLS instead" warning on every run.
+	"remoteEnv": {
+		"ASPNETCORE_HTTP_PORTS": ""
+	},
+
+	"forwardPorts": [5080],
+	"portsAttributes": {
+		"5080": {
+			"label": "Kitty Hawk dispatch console",
+			"onAutoForward": "openBrowser"
+		},
+		// WebAppFixture starts its own copy of the app here during the Playwright tests.
+		"5178": {
+			"label": "Playwright test host",
+			"onAutoForward": "silent"
+		}
+	},
+
+	"remoteUser": "vscode"
+}

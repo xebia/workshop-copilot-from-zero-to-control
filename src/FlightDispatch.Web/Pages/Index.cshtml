@@ -1,0 +1,24 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<img class="home-banner" src="~/images/flight-dispatch-banner.png" alt="Flight Dispatch Console" />
+
+<p>Welcome to the Kitty Hawk Air Tours dispatch console. Use the sections below to review the fleet, view scheduled flights, and assign an aircraft to a flight.</p>
+
+<ul class="card-list">
+    <li>
+        <a asp-page="/Aircraft">View the fleet</a>
+        <p>See every aircraft currently in the fleet.</p>
+    </li>
+    <li>
+        <a asp-page="/Flights">View scheduled flights</a>
+        <p>See the flight schedule and which aircraft are assigned.</p>
+    </li>
+    <li>
+        <a asp-page="/Assign">Assign an aircraft</a>
+        <p>Assign an aircraft to a scheduled flight.</p>
+    </li>
+</ul>

@@ -1,0 +1,34 @@
+## Proprietary License — All Rights Reserved
+
+Copyright (c) 2026 Xebia. All Rights Reserved.
+
+---
+
+## License and Use Restrictions
+
+This repository and its contents are the confidential and proprietary information of Xebia.
+**Use of this code is strictly limited to authorized internal training purposes only.**
+
+### Permitted Use
+
+During an authorized Xebia training session, attendees are permitted to clone, run, and modify this repository locally solely for the purpose of completing the training exercises. This permission is limited to the duration and scope of the approved session and does not grant any of the rights restricted below.
+
+### Restrictions
+
+* **No Forking:** Do not fork this repository to any public or private location outside of approved internal GitHub organizations.
+* **No Cloning or Copying (Outside Approved Sessions):** Do not clone, copy, or download this repository, in whole or in part, outside approved internal GitHub organizations or outside the context of approved training sessions.
+* **No Distribution:** Do not distribute, share, or publish any part of this repository outside the organization.
+* **No Commercial Use:** This material may not be used for commercial purposes.
+* **No External Derivative Works:** Do not modify, adapt, or create derivative works for any purpose outside of internal training. (Local modifications made during an authorized training session, as described under Permitted Use, are allowed.)
+
+Any unauthorized use, copying, or distribution is strictly prohibited and may result in disciplinary action or legal consequences.
+
+No license or right is granted, whether express or implied, except as explicitly permitted in writing by Xebia.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

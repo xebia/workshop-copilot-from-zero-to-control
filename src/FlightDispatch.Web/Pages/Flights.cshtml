@@ -1,0 +1,69 @@
+@page
+@model FlightsModel
+@{
+    ViewData["Title"] = "Flights";
+}
+
+<h1>Scheduled Flights</h1>
+<p>The flight schedule in departure order, with the aircraft assigned to each flight.</p>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="status @(Model.IsSuccess ? "status-success" : "status-error")"
+         role="status" aria-live="polite" data-testid="status-message">
+        @Model.StatusMessage
+    </div>
+}
+
+<table data-testid="flights-table">
+    <caption class="sr-only">Scheduled flights</caption>
+    <thead>
+        <tr>
+            <th scope="col">Flight</th>
+            <th scope="col">Origin</th>
+            <th scope="col">Destination</th>
+            <th scope="col">Departure (UTC)</th>
+            <th scope="col">Arrival (UTC)</th>
+            <th scope="col">Assigned aircraft</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var flight in Model.Flights)
+        {
+            <tr data-testid="flight-row">
+                <td>@flight.FlightNumber</td>
+                <td>@flight.Origin</td>
+                <td>@flight.Destination</td>
+                <td>@flight.DepartureTimeUtc.ToString("u")</td>
+                <td>@flight.ArrivalTimeUtc.ToString("u")</td>
+                <td>
+                    @if (flight.Assignments.Count == 0)
+                    {
+                        <span class="muted">None</span>
+                    }
+                    else
+                    {
+                        <ul class="assignment-list">
+                            @foreach (var assignment in flight.Assignments)
+                            {
+                                <li data-testid="assigned-aircraft">
+                                    <span>@assignment.TailNumber</span>
+                                    <form method="post" asp-page-handler="Unassign" class="inline-form">
+                                        <input type="hidden" name="assignmentId" value="@assignment.AssignmentId" />
+                                        <input type="hidden" name="tailNumber" value="@assignment.TailNumber" />
+                                        <input type="hidden" name="flightNumber" value="@flight.FlightNumber" />
+                                        <button type="submit" class="button-small" data-testid="unassign-button"
+                                                aria-label="Unassign @assignment.TailNumber from @flight.FlightNumber"
+                                                data-confirm="Unassign @assignment.TailNumber from flight @flight.FlightNumber?">
+                                            Unassign
+                                        </button>
+                                    </form>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
