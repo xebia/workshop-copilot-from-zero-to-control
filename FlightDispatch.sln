@@ -15,6 +15,33 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlightDispatch.IntegrationT
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlightDispatch.PlaywrightTests", "tests\FlightDispatch.PlaywrightTests\FlightDispatch.PlaywrightTests.csproj", "{876ED899-DB86-4CA0-B3BF-EDDEE7F79A2E}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "exercises", "exercises", "{6C954F31-6928-43CE-A790-81DEBC3F1939}"
+	ProjectSection(SolutionItems) = preProject
+		exercises\.gitattributes = exercises\.gitattributes
+		exercises\01-explore-the-app.md = exercises\01-explore-the-app.md
+		exercises\02-delegate-a-bug-fix.md = exercises\02-delegate-a-bug-fix.md
+		exercises\03-plan-a-feature.md = exercises\03-plan-a-feature.md
+		exercises\04-fleet-availability.patch = exercises\04-fleet-availability.patch
+		exercises\04-review-a-change.md = exercises\04-review-a-change.md
+		exercises\05-add-a-guardrail.md = exercises\05-add-a-guardrail.md
+		exercises\06-run-an-eval.md = exercises\06-run-an-eval.md
+		exercises\07-the-challenge.md = exercises\07-the-challenge.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "05-guardrail", "05-guardrail", "{AEB00389-A77C-48F2-AB59-EAD97B70F80C}"
+	ProjectSection(SolutionItems) = preProject
+		exercises\05-guardrail\build-rule.editorconfig = exercises\05-guardrail\build-rule.editorconfig
+		exercises\05-guardrail\protect-tests.cs = exercises\05-guardrail\protect-tests.cs
+		exercises\05-guardrail\protect-tests.json = exercises\05-guardrail\protect-tests.json
+		exercises\05-guardrail\tests-before-done.cs = exercises\05-guardrail\tests-before-done.cs
+		exercises\05-guardrail\tests-before-done.json = exercises\05-guardrail\tests-before-done.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "06-eval", "06-eval", "{AF88AC80-F586-41BF-9A70-229A979FEABE}"
+	ProjectSection(SolutionItems) = preProject
+		exercises\06-eval\AircraftLookupChecks.cs.txt = exercises\06-eval\AircraftLookupChecks.cs.txt
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -82,5 +109,7 @@ Global
 		{E5DA1F69-67FA-459F-A056-782B2227BA38} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{419411AF-36FD-4043-BDE4-004870B318CD} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{876ED899-DB86-4CA0-B3BF-EDDEE7F79A2E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{AEB00389-A77C-48F2-AB59-EAD97B70F80C} = {6C954F31-6928-43CE-A790-81DEBC3F1939}
+		{AF88AC80-F586-41BF-9A70-229A979FEABE} = {6C954F31-6928-43CE-A790-81DEBC3F1939}
 	EndGlobalSection
 EndGlobal
