@@ -1,0 +1,36 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/exercises/">
+    <File Path="exercises/.gitattributes" />
+    <File Path="exercises/01-explore-the-app.md" />
+    <File Path="exercises/02-delegate-a-bug-fix.md" />
+    <File Path="exercises/03-plan-a-feature.md" />
+    <File Path="exercises/04-fleet-availability.patch" />
+    <File Path="exercises/04-review-a-change.md" />
+    <File Path="exercises/05-add-a-guardrail.md" />
+    <File Path="exercises/06-run-an-eval.md" />
+    <File Path="exercises/07-the-challenge.md" />
+  </Folder>
+  <Folder Name="/exercises/05-guardrail/">
+    <File Path="exercises/05-guardrail/build-rule.editorconfig" />
+    <File Path="exercises/05-guardrail/protect-tests.cs" />
+    <File Path="exercises/05-guardrail/protect-tests.json" />
+    <File Path="exercises/05-guardrail/tests-before-done.cs" />
+    <File Path="exercises/05-guardrail/tests-before-done.json" />
+  </Folder>
+  <Folder Name="/exercises/06-eval/">
+    <File Path="exercises/06-eval/AircraftLookupChecks.cs.txt" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/FlightDispatch.Web/FlightDispatch.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FlightDispatch.IntegrationTests/FlightDispatch.IntegrationTests.csproj" />
+    <Project Path="tests/FlightDispatch.PlaywrightTests/FlightDispatch.PlaywrightTests.csproj" />
+    <Project Path="tests/FlightDispatch.UnitTests/FlightDispatch.UnitTests.csproj" />
+  </Folder>
+</Solution>
