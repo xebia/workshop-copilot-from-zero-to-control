@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "dotnet run --file .github/hooks/protect-tests.cs",
+        "timeoutSec": 60
+      }
+    ]
+  }
+}

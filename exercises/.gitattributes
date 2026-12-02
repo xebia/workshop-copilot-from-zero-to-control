@@ -1,0 +1,2 @@
+# A patch must keep LF line endings, or it does not apply to the .cs files on Windows.
+*.patch text eol=lf

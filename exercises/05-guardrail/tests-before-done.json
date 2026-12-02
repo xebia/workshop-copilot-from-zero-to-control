@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "agentStop": [
+      {
+        "type": "command",
+        "command": "dotnet run --file .github/hooks/tests-before-done.cs",
+        "timeoutSec": 120
+      }
+    ]
+  }
+}

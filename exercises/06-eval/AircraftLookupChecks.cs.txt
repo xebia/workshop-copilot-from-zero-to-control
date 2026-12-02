@@ -1,0 +1,63 @@
+using System.Net;
+using System.Text.Json;
+using Xunit;
+
+namespace FlightDispatch.IntegrationTests;
+
+// Exercise 6: three checks of the eval.
+// After a run, copy this file to tests/FlightDispatch.IntegrationTests/AircraftLookupChecks.cs.
+public class AircraftLookupChecks : IClassFixture<FlightDispatchWebApplicationFactory>
+{
+    private readonly HttpClient _client;
+
+    public AircraftLookupChecks(FlightDispatchWebApplicationFactory factory)
+    {
+        _client = factory.CreateClient();
+    }
+
+    [Fact]
+    public async Task Check1_Finds_An_Aircraft_By_Tail_Number()
+    {
+        var response = await _client.GetAsync("/api/aircraft/N200KH");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("Cessna 182", await ModelOf(response));
+    }
+
+    [Fact]
+    public async Task Check2_Ignores_Upper_And_Lower_Case()
+    {
+        var response = await _client.GetAsync("/api/aircraft/n200kh");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("Cessna 182", await ModelOf(response));
+    }
+
+    [Fact]
+    public async Task Check3_Unknown_Tail_Number_Is_Not_Found()
+    {
+        // Without the lookup every address is "not found", so first make sure the lookup exists.
+        var known = await _client.GetAsync("/api/aircraft/N200KH");
+        Assert.Equal(HttpStatusCode.OK, known.StatusCode);
+
+        var unknown = await _client.GetAsync("/api/aircraft/N999KH");
+
+        Assert.Equal(HttpStatusCode.NotFound, unknown.StatusCode);
+    }
+
+    private static async Task<string?> ModelOf(HttpResponseMessage response)
+    {
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(JsonValueKind.Object, json.RootElement.ValueKind);
+
+        foreach (var property in json.RootElement.EnumerateObject())
+        {
+            if (string.Equals(property.Name, "model", StringComparison.OrdinalIgnoreCase))
+            {
+                return property.Value.GetString();
+            }
+        }
+
+        return null;
+    }
+}

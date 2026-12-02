@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# A test is fixed or removed, not skipped.
+dotnet_diagnostic.xUnit1004.severity = error
